@@ -1,0 +1,9 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "xiandu-promo",
+  "version": "1.0.0",
+  "description": "弦度 15 秒品牌宣传片 skill：promo / flipbook / carousel / fan 四个模版，自动挑片、切 9:16 卡片、测 BGM 节拍、对拍生成并渲染。",
+  "author": {
+    "name": "弦度 XIANDU"
+  }
+}

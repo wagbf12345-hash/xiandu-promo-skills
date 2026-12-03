@@ -1,0 +1,196 @@
+{
+ "template": "promo",
+ "project": "./xiandu_promo_project",
+ "output": "./xiandu_promo.mp4",
+ "footage_root": "/Volumes/素材/自媒体乐器mcn公司/视频/",
+ "music": {
+  "src": "/Volumes/素材/自媒体乐器mcn公司/视频/品牌计划/【横版】草坪音乐会.MP4",
+  "from": 19.545
+ },
+ "brand": {
+  "name": "弦度",
+  "en": "XIANDU",
+  "tagline": "让专业被看见，让成果[会说话]。",
+  "foot": "教育机构品牌影像 · 内容策划 · 专业拍摄 · 后期剪辑 · 影像调色",
+  "accent": "#d9a55b"
+ },
+ "copy": {
+  "intro": {
+   "hud_l": "XIANDU STUDIO",
+   "hud_r": "**公司简介** / PROFILE",
+   "line": "专注教育行业的[影像创作]与品牌内容服务商"
+  },
+  "philosophy": {
+   "kick": "OUR PHILOSOPHY · **创作理念**",
+   "w1": "把",
+   "slot1": [
+    "声音",
+    "旋律",
+    "情绪"
+   ],
+   "w2": "翻译成",
+   "slot2": [
+    "画面",
+    "色彩",
+    "光影"
+   ],
+   "body": "拍视频不只是记录发生了什么，\n它更像是一次翻译。"
+  },
+  "compose": {
+   "title": "兼顾 内容价值 与 [视觉美感]",
+   "sub": "构图 · 光影 · 节奏 · 色彩 · 叙事"
+  },
+  "stats": {
+   "kick": "教育机构品牌内容启动计划",
+   "num": 30,
+   "line1": "条专业视频",
+   "small": "7 天完成拍摄",
+   "chips": [
+    [
+     18,
+     "教育口播"
+    ],
+    [
+     5,
+     "教师采访"
+    ],
+    [
+     4,
+     "家长采访"
+    ],
+    [
+     3,
+     "学员成果 MV"
+    ]
+   ]
+  }
+ },
+ "layout": {
+  "reel": [
+   "g1",
+   "g2",
+   "g3",
+   "g4"
+  ],
+  "compose": [
+   {
+    "clip": "k2",
+    "guide": "leading"
+   },
+   {
+    "clip": "k3",
+    "guide": "diagonal"
+   },
+   {
+    "clip": "k1",
+    "guide": "triangle"
+   },
+   {
+    "clip": "k4",
+    "guide": "vertical"
+   },
+   {
+    "clip": "k5",
+    "guide": "center"
+   }
+  ],
+  "stats": [
+   "m1",
+   "j1",
+   "m2"
+  ]
+ },
+ "loudness": -14,
+ "clips": {
+  "g1": {
+   "src": "自媒体展示/【竖版】古筝构图三种方法.mov",
+   "in": 24.0,
+   "dur": 1.6,
+   "saturation": 0.85,
+   "label": "古筝"
+  },
+  "g2": {
+   "src": "自媒体展示/吉他拍摄样片.mov",
+   "in": 32.5,
+   "dur": 1.6,
+   "saturation": 0.85,
+   "label": "吉他"
+  },
+  "g3": {
+   "src": "自媒体展示/钢琴样片.mov",
+   "in": 9.0,
+   "dur": 1.6,
+   "saturation": 0.85,
+   "label": "钢琴"
+  },
+  "g4": {
+   "src": "学员风采/【横版】4k万宇汐-压缩视频质量.mp4",
+   "in": 70.0,
+   "dur": 1.6,
+   "saturation": 0.85,
+   "cx": 0.56,
+   "label": "架子鼓"
+  },
+  "k1": {
+   "src": "学员风采/【横版】吴虹庆-架子鼓4K-压缩视频质量.mp4",
+   "in": 25.0,
+   "dur": 1.7,
+   "saturation": 0.8,
+   "cx": 0.62
+  },
+  "k2": {
+   "src": "品牌计划/【横版】2025夏季音乐会6.28.mp4",
+   "in": 15.0,
+   "dur": 1.5,
+   "saturation": 0.68,
+   "cx": 0.8
+  },
+  "k3": {
+   "src": "品牌计划/【横版】2025夏季音乐会6.28.mp4",
+   "in": 38.35,
+   "dur": 1.65,
+   "saturation": 0.7,
+   "cx": 0.6
+  },
+  "k4": {
+   "src": "自媒体展示/吉他拍摄样片.mov",
+   "in": 0.3,
+   "dur": 2.0,
+   "saturation": 0.85
+  },
+  "k5": {
+   "src": "品牌计划/【横版】2025夏季音乐会6.28.mp4",
+   "in": 30.5,
+   "dur": 1.5,
+   "saturation": 0.68,
+   "cx": 0.62
+  },
+  "m1": {
+   "src": "学员风采/【横版】4k万宇汐-压缩视频质量.mp4",
+   "in": 79.0,
+   "dur": 0.8,
+   "saturation": 0.8,
+   "kind": "full",
+   "zoom": 0.62,
+   "cx": 0.9474,
+   "cy": 0.1579
+  },
+  "m2": {
+   "src": "品牌计划/【横版】草坪音乐会.MP4",
+   "in": 5.5,
+   "dur": 0.8,
+   "saturation": 0.8,
+   "kind": "full"
+  },
+  "j1": {
+   "src": "人物访谈/【横版】家长采访-jenny.mp4",
+   "in": 10.0,
+   "dur": 2.2,
+   "saturation": 0.85,
+   "kind": "full",
+   "zoom": 0.62,
+   "cx": 0.9474,
+   "cy": 0.1579
+  }
+ }
+}

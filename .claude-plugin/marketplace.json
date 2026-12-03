@@ -1,0 +1,16 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "xiandu-promo-skills",
+  "description": "弦度的 Claude Code 插件：15 秒品牌宣传片模版（promo / flipbook / carousel / fan）。",
+  "owner": {
+    "name": "弦度 XIANDU"
+  },
+  "plugins": [
+    {
+      "name": "xiandu-promo",
+      "source": "./",
+      "description": "15 秒品牌宣传片 skill：四个模版（promo 宣传片 / flipbook 翻页书 / carousel 轮播环 / fan 魔术扇卡墙）。只换素材、文案、品牌、BGM 就能出一条新片子。",
+      "category": "video"
+    }
+  ]
+}
