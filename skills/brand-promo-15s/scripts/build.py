@@ -10,7 +10,12 @@ steps:
   final    gen + delivery render to <output>, loudness-normalised
   all      prep + preview
 """
-import importlib, json, os, subprocess, sys, time
+import glob, importlib, json, os, subprocess, sys, time
+
+# tools installed by envcheck.py / node in ~/.local may not be on the login shell's PATH
+for _p in reversed([os.path.expanduser("~/.local/bin")] + sorted(glob.glob(os.path.expanduser("~/.local/node/*/bin")))):
+    if os.path.isdir(_p):
+        os.environ["PATH"] = _p + os.pathsep + os.environ.get("PATH", "")
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)

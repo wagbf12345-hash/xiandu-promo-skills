@@ -15,24 +15,31 @@ description: 15 秒品牌宣传片模版（弦度出品，四个模版：promo �
 | `flipbook` | V1 | 翻页书 | 卡片网格炸开 + 计数 → 归类成组 → 主角卡 | ✅ |
 | `promo` | 原宣传片 | 琴弦拨动 + 品牌名 | 老虎机滚字 / 构图卡 / 数字拆分（无 drop、无音效） | ✅ |
 
+## 环境自检（每次开工第一步，不用问用户）
+
+先跑 `python3 <skill目录>/scripts/envcheck.py`。它检查 ffmpeg / ffprobe / node / npx。
+缺工具就运行 `python3 <skill目录>/scripts/envcheck.py --install --write-path`：会自动下载到 `~/.local`（macOS arm64，不需要 Homebrew、不需要 sudo），并把路径写进 `~/.zshrc`。装完让用户重开终端，直接继续也行——`build.py` 启动时会自己补 PATH。
+缺 `python3` 或 `swiftc` 属于系统问题，让用户运行 `xcode-select --install`（`swiftc` 只用于字幕检测，缺了自动跳过）。渲染需要 Google Chrome，缺了提醒用户装一个。
+
 ## 流程（每步做完停下汇报，等用户确认）
 
-0. **每次调用先问两样**：本条的文案（kick / 理念句 / 数字 / 主标题 / 标语 / 页脚），以及本条的素材文件夹（素材可能是任何行业，比如健身，不一定是乐器）。不沿用上一条的文案，也不从示例里拿。BGM 不急，可以之后再问。
-0. **自动挑片（可选，代替第 1 步手选）**：`new <素材文件夹> <模版> --out my.json [--music bgm] [--last N]`。
+0. **环境自检**：按上一节跑一遍，缺什么补什么。
+1. **每次调用先问两样**：本条的文案（kick / 理念句 / 数字 / 主标题 / 标语 / 页脚），以及本条的素材文件夹（素材可能是任何行业，比如健身，不一定是乐器）。不沿用上一条的文案，也不从示例里拿。BGM 不急，可以之后再问。
+2. **自动挑片（可选，代替第 3 步手选）**：`new <素材文件夹> <模版> --out my.json [--music bgm] [--last N]`。
    扫素材、切镜头，按清晰度（拉普拉斯方差 < 12 记为模糊）和 OCR 字幕检测打分，按模版需要的段数自动分配每文件的段数（2–6 段），生成 `my.json` 草稿、`my_pick.md`（片段清单）和 `my_pick.jpg`（候选图）。
    `--last N` 只取按文件名排序的最后 N 个，适合先试样片。草稿里的文案和品牌还是示例的，要改。
    注意：`new` 挑的是“看起来干净”的段，浅景深特写也可能被当成模糊排掉，看 `_pick.md` 再定。
 
-1. **选模版、写配置**（不用 new 时）：从 `examples/`（fan_xiandu_v3 / carousel_xiandu_v2 / flipbook_xiandu_v1 / promo_xiandu，都是弦度的真实配置）复制最接近的一份到用户的工作目录，改 `template`、`clips`、`layout`、`copy`、`brand`、`music`。字段说明见 `reference/config.md`。
+3. **选模版、写配置**（不用 new 时）：从 `examples/`（fan_xiandu_v3 / carousel_xiandu_v2 / flipbook_xiandu_v1 / promo_xiandu，都是弦度的真实配置）复制最接近的一份到用户的工作目录，改 `template`、`clips`、`layout`、`copy`、`brand`、`music`。字段说明见 `reference/config.md`。
    - 素材是「原片 + 入点表」：每张卡写 `src / in / dur`，可选 `zoom / y0 / cx` 调 9:16 裁切位置。
    - 横版原片做主角卡 → 自动生成同源同帧的全景，卡片展开成全屏；竖版原片 → 全高居中 + 同镜头模糊铺底。
-2. **BGM**：如果 `music.from` 没填，先跑 `music`，把候选（drop 时间、起伏 dB、BPM、试听文件）给用户挑，填进 `music.from`。
-3. **切卡 + 检查**：`prep`。读 `<project>/_work/report.md`，有 ⚠ 的卡（硬切 / 黑场 / 顶部或底部疑似字幕）抽 1~2 帧看，确认后改入点或裁切再跑。检测会误报（琴弦、琴键也会被当成字幕），不要不看就删。
-4. **预览**：`preview` → `<output>_preview.mp4`（draft 画质）。给用户看，按反馈改配置重跑。
-5. **正式导出**：`final` → `<output>`（delivery 画质，响度统一到 `loudness`，默认 −14 LUFS，峰值约 −1 dB，时长截到 15.00s）。
+4. **BGM**：如果 `music.from` 没填，先跑 `music`，把候选（drop 时间、起伏 dB、BPM、试听文件）给用户挑，填进 `music.from`。
+5. **切卡 + 检查**：`prep`。读 `<project>/_work/report.md`，有 ⚠ 的卡（硬切 / 黑场 / 顶部或底部疑似字幕）抽 1~2 帧看，确认后改入点或裁切再跑。检测会误报（琴弦、琴键也会被当成字幕），不要不看就删。
+6. **预览**：`preview` → `<output>_preview.mp4`（draft 画质）。给用户看，按反馈改配置重跑。
+7. **正式导出**：`final` → `<output>`（delivery 画质，响度统一到 `loudness`，默认 −14 LUFS，峰值约 −1 dB，时长截到 15.00s）。
 
 ```bash
-B=~/.claude/skills/brand-promo-15s/scripts/build.py
+B="<skill目录>/scripts/build.py"   # skill 加载时会给出目录；插件安装的在 ~/.claude/plugins/cache/ 下
 python3 $B my.json music     # BGM 候选
 python3 $B my.json prep      # 切卡 + 检查
 python3 $B my.json preview   # 生成 + check + 预览

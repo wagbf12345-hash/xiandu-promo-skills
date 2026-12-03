@@ -39,7 +39,7 @@ claude plugin install xiandu-promo --marketplace wagbf12345-hash/xiandu-promo-sk
 
 ```bash
 # 装好后的路径（版本号会随更新变化）
-B=~/.claude/plugins/cache/xiandu-promo-skills/xiandu-promo/1.0.0/skills/brand-promo-15s/scripts/build.py
+B=~/.claude/plugins/cache/xiandu-promo-skills/xiandu-promo/<版本>/skills/brand-promo-15s/scripts/build.py
 python3 $B new <素材文件夹> fan --out my.json --music <BGM文件>
 python3 $B my.json music      # 看 drop 候选
 python3 $B my.json prep       # 切卡 + 查硬切/黑场/字幕
@@ -51,10 +51,19 @@ python3 $B my.json final      # 成片
 
 ## 环境要求
 
+skill 每次开工会先做环境自检；缺 ffmpeg / node 时可以自动装：
+
+```bash
+python3 <skill目录>/scripts/envcheck.py --install --write-path
+```
+
+装到 `~/.local`，不需要 Homebrew / sudo（macOS Apple Silicon）。也可以手动准备：
+
 - **macOS**：标题字体用系统自带的 Songti SC / Hiragino Sans GB；字幕检测用 macOS Vision OCR（缺 `swiftc` 会自动跳过，不影响出片）
 - **ffmpeg / ffprobe**
 - **python3**（只用标准库）
-- **npx**：首次渲染会自动下载 `hyperframes@0.8.225`，需要网络
+- **node / npx**：首次渲染会自动下载 `hyperframes@0.8.225`，需要网络
+- **Google Chrome**（渲染用）
 
 ## 更新
 
